@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreUI Admin Dashboard SPA</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/coreui.min.css" />
+  <link rel="stylesheet" href="css/coreui-icons.min.css" />
+  <link rel="stylesheet" href="css/ag-grid.css" />
+  <link rel="stylesheet" href="css/ag-theme-quartz.css" />
+  <link rel="stylesheet" href="css/app/dashboard.css" />
+  <link rel="stylesheet" href="css/app/dashboard-icons.css" />
+  <link rel="stylesheet" href="vendor/mapbox-gl/mapbox-gl.css" />
+</head>
+<body class="c-app">
+  <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show insight-sidebar" id="sidebar">
+    <div class="insight-sidebar__accent" aria-hidden="true"></div>
+    <div class="c-sidebar-brand d-lg-down-none insight-sidebar-brand">
+      <a href="#" class="sidebar-brand-full text-white fw-bold" data-view="dashboard"><span class="insight-sidebar-brand__mark"></span><span class="nav-label">Insight Console</span></a>
+      <a href="#" class="sidebar-brand-minimized text-white fw-bold" data-view="dashboard" title="Insight Console"><span class="insight-sidebar-brand__mark insight-sidebar-brand__mark--sm"></span></a>
+    </div>
+    <ul class="c-sidebar-nav insight-sidebar-nav">
+      <li class="c-sidebar-nav-item">
+        <a class="c-sidebar-nav-link" href="#" data-view="dashboard">
+          <i class="c-sidebar-nav-icon cil-speedometer"></i>
+          <span class="nav-label">Dashboard</span>
+        </a>
+      </li>
+      <li class="c-sidebar-nav-item">
+        <a class="c-sidebar-nav-link" href="#" data-view="users-grid">
+          <i class="c-sidebar-nav-icon cil-people"></i>
+          <span class="nav-label">Search Panel</span>
+        </a>
+      </li>
+      <li class="c-sidebar-nav-dropdown insight-nav-dropdown">
+        <a class="c-sidebar-nav-dropdown-toggle" href="#" aria-expanded="false">
+          <i class="c-sidebar-nav-icon cil-applications"></i>
+          <span class="nav-label">Other dashboards</span>
+          <span class="insight-sidebar__chev" aria-hidden="true"></span>
+        </a>
+        <ul class="c-sidebar-nav-dropdown-items">
+          <li class="c-sidebar-nav-item">
+            <a class="c-sidebar-nav-link insight-nav-sublink" href="#" data-view="kibana-dashboard">
+              <i class="c-sidebar-nav-icon cil-chart-pie"></i>
+              <span class="nav-label">Kibana overview</span>
+              <span class="insight-nav-badge">Mock</span>
+            </a>
+          </li>
+          <li class="c-sidebar-nav-item">
+            <a class="c-sidebar-nav-link insight-nav-sublink" href="#" data-view="graph-network">
+              <i class="c-sidebar-nav-icon cil-share"></i>
+              <span class="nav-label">Graph network</span>
+              <span class="insight-nav-badge">Mock</span>
+            </a>
+          </li>
+          <li class="c-sidebar-nav-item">
+            <a class="c-sidebar-nav-link insight-nav-sublink" href="#" data-view="geo-map">
+              <i class="c-sidebar-nav-icon cil-location-pin"></i>
+              <span class="nav-label">Geo map</span>
+              <span class="insight-nav-badge">Mock</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="c-sidebar-nav-item mt-auto">
+        <a class="c-sidebar-nav-link" href="#" data-view="settings">
+          <i class="c-sidebar-nav-icon cil-settings"></i>
+          <span class="nav-label">Settings</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="c-wrapper">
+    <header class="c-header c-header-light c-header-fixed">
+      <button class="c-header-toggler c-class-toggler d-lg-none mfe-auto" type="button" data-target="#sidebar" data-class="c-sidebar-show">
+        <i class="cil-menu"></i>
+      </button>
+      <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <button class="c-header-toggler d-none d-lg-inline-flex" id="sidebarFoldToggle" type="button" aria-label="Toggle sidebar" title="Toggle sidebar">
+            <i class="cil-menu"></i>
+          </button>
+          <strong>Insight Console</strong>
+        </div>
+        <div class="header-actions">
+          <span class="text-medium-emphasis">Offline SPA</span>
+          <i class="cil-applications-settings"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="c-body">
+      <main class="c-main">
+        <div id="content-wrapper">
+          <section id="dashboard" class="spa-view active dashboard-analyst">
+            <div class="dashboard-hero mb-4">
+              <div class="dashboard-hero__top d-flex flex-column flex-sm-row align-items-start">
+                <span class="dash-glyph dash-glyph--hero dash-glyph--violet dash-glyph--ico-hero" title="Transaction analytics" aria-hidden="true"></span>
+                <div class="flex-grow-1 min-w-0">
+                  <h2 class="view-title dashboard-hero__title mb-2">Dashboard</h2>
+                  <p class="dashboard-hero__lead mb-0">When data was last refreshed, what changed, and how large the database is. Open <strong>Search Panel</strong> for a sample.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 mb-4 dashboard-kpi-row">
+              <div class="col-md-4">
+                <div class="card metric-card metric-card--sky h-100 border-0 shadow-sm">
+                  <div class="card-body metric-card__inner">
+                    <span class="dash-glyph dash-glyph--metric dash-glyph--sky dash-glyph--ico-clock" aria-hidden="true"></span>
+                    <div class="metric-card__main">
+                      <div class="metric-card__label">Last refresh</div>
+                      <div class="metric-card__value" id="statLastLoad">—</div>
+                      <div class="metric-card__hint">Activity through <span id="statWatermark">—</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card metric-card metric-card--coral h-100 border-0 shadow-sm">
+                  <div class="card-body metric-card__inner">
+                    <span class="dash-glyph dash-glyph--metric dash-glyph--coral dash-glyph--ico-inbox" aria-hidden="true"></span>
+                    <div class="metric-card__main">
+                      <div class="metric-card__label">This refresh</div>
+                      <div class="metric-card__value metric-card__value--split">
+                        <span><span class="metric-card__sublabel">New</span> <strong id="statNewRecords">—</strong></span>
+                        <span><span class="metric-card__sublabel">Updated</span> <strong id="statUpdatedRecords">—</strong></span>
+                      </div>
+                      <div class="metric-card__hint">Added or corrected in the latest run</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card metric-card metric-card--mint h-100 border-0 shadow-sm">
+                  <div class="card-body metric-card__inner">
+                    <span class="dash-glyph dash-glyph--metric dash-glyph--mint dash-glyph--ico-chart" aria-hidden="true"></span>
+                    <div class="metric-card__main">
+                      <div class="metric-card__label">All transactions on file</div>
+                      <div class="metric-card__value" id="statTotalWarehouse">—</div>
+                      <div class="metric-card__hint">Approximate total in production</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 dashboard-panels-row">
+              <div class="col-lg-7">
+                <div class="card border-0 shadow-sm h-100 card-surface-warm dashboard-panel">
+                  <div class="card-header card-header--warm border-0 fw-semibold d-flex align-items-center gap-2 py-3 px-3">
+                    <span class="dash-glyph dash-glyph--row dash-glyph--amber dash-glyph--ico-section" style="margin-right:0" aria-hidden="true"></span>
+                    Refresh summary
+                  </div>
+                  <div class="card-body pt-2 pb-4 px-3">
+                    <ul class="list-unstyled analyst-summary analyst-summary--boxed mb-0">
+                      <li class="analyst-summary__row analyst-summary__row--status">
+                        <div class="analyst-summary__left">
+                          <span class="dash-glyph dash-glyph--row dash-glyph--mint dash-glyph--ico-row" aria-hidden="true"></span>
+                          <span class="analyst-summary__label">Status</span>
+                        </div>
+                        <div class="analyst-summary__right">
+                          <span id="statPipelineBadge" class="badge analyst-status-badge">—</span>
+                        </div>
+                      </li>
+                      <li class="analyst-summary__row analyst-summary__row--next">
+                        <div class="analyst-summary__left">
+                          <span class="dash-glyph dash-glyph--row dash-glyph--sky dash-glyph--ico-row" aria-hidden="true"></span>
+                          <span class="analyst-summary__label">Next refresh</span>
+                        </div>
+                        <div class="analyst-summary__right">
+                          <strong id="statNextLoad" class="analyst-summary__value">—</strong>
+                        </div>
+                      </li>
+                      <li class="analyst-summary__row analyst-summary__row--duration mb-0">
+                        <div class="analyst-summary__left">
+                          <span class="dash-glyph dash-glyph--row dash-glyph--amber dash-glyph--ico-row" aria-hidden="true"></span>
+                          <span class="analyst-summary__label">Load time</span>
+                        </div>
+                        <div class="analyst-summary__right">
+                          <strong id="statDuration" class="analyst-summary__value">—</strong>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="card border-0 shadow-sm h-100 card-surface-accent dashboard-panel">
+                  <div class="card-header border-0 fw-semibold d-flex align-items-center gap-2 py-3 px-3">
+                    <span class="dash-glyph dash-glyph--row dash-glyph--violet dash-glyph--ico-clipboard" style="margin-right:0" aria-hidden="true"></span>
+                    Working sample
+                  </div>
+                  <div class="card-body pt-2 pb-4 px-3">
+                    <div class="sample-blurb">
+                      <p class="mb-3 sample-blurb__lead"><strong>Search Panel</strong> loads <span class="sample-blurb__emph" id="statSampleRowCount">—</span> sample rows in your browser.</p>
+                      <p class="small text-muted mb-0">Live reports use the full volume under <em>All transactions on file</em>.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details class="dashboard-tech panel-tech mt-4">
+              <summary class="panel-tech__summary"><span class="panel-tech__summary-inner"><span class="panel-tech__mark" aria-hidden="true">&#9881;</span>System details (optional)</span></summary>
+              <div class="panel-tech__body small">
+                <p class="panel-tech__flow text-muted mb-3"><span class="panel-tech__flow-step">S3 sample</span><span class="panel-tech__arrow" aria-hidden="true">→</span><span class="panel-tech__flow-step">Spark</span><span class="panel-tech__arrow" aria-hidden="true">→</span><span class="panel-tech__flow-step">Elasticsearch</span></p>
+                <dl class="row load-stat-dl mb-0">
+                  <dt class="col-sm-4">Data source (S3)</dt>
+                  <dd class="col-sm-8"><code class="panel-tech__code" id="statS3Location">—</code></dd>
+                  <dt class="col-sm-4">Spark pipeline</dt>
+                  <dd class="col-sm-8" id="statSparkPipeline">—</dd>
+                  <dt class="col-sm-4">Elasticsearch</dt>
+                  <dd class="col-sm-8" id="statElasticsearch">—</dd>
+                  <dt class="col-sm-4">Pipeline run (ISO)</dt>
+                  <dd class="col-sm-8"><code class="panel-tech__code" id="statLastLoadIso">—</code></dd>
+                </dl>
+              </div>
+            </details>
+          </section>
+
+          <section id="users-grid" class="spa-view search-panel-view">
+            <div class="search-panel-hero">
+              <div class="search-panel-hero__glow" aria-hidden="true"></div>
+              <div class="search-panel-hero__inner">
+                <p class="search-panel-hero__eyebrow">Search Panel</p>
+                <h2 class="search-panel-hero__title">Query the transaction index</h2>
+                <p class="search-panel-hero__lead text-white-50">
+                  Type column names for live field hints, then run a search.&nbsp;Same Elasticsearch-style syntax as before:
+                  <code class="search-panel-hero__code">field:value</code>,
+                  <code class="search-panel-hero__code">*</code> wildcards,
+                  quoted phrases — tokens are ANDed.
+                </p>
+
+                <div class="search-panel-combo">
+                  <div class="search-panel-input-wrap" id="searchInputWrap">
+                    <div class="search-panel-input-surface">
+                      <span class="search-panel-input-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                      </span>
+                      <input
+                        type="text"
+                        id="esQuery"
+                        class="form-control search-panel-query-input"
+                        placeholder="fromCountry:Australia  currency:USD  ···"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-autocomplete="list"
+                        aria-controls="fieldSuggestions"
+                        aria-expanded="false"
+                      />
+                    </div>
+                    <div id="fieldSuggestions" class="search-panel-suggest" role="listbox" hidden></div>
+                  </div>
+                  <button type="button" class="btn search-panel-submit" id="launchSearch">Search</button>
+                </div>
+                <p class="search-panel-hint" id="searchHitSummary"></p>
+              </div>
+            </div>
+
+            <div id="searchResultsShell" class="search-results-shell d-none" hidden aria-hidden="true">
+              <div class="card border-0 shadow-sm search-results-card">
+                <div class="card-header search-results-card-header border-0 py-3">
+                  <div class="search-results-header-top">
+                    <div class="search-results-header-text">
+                      <span class="search-results-title">Transaction search results</span>
+                      <span class="search-results-sub text-muted small d-block" id="searchResultsSubline"></span>
+                    </div>
+                    <div class="search-results-header-actions">
+                      <div class="input-group input-group-sm search-quick-filter" id="quickSearchWrap">
+                        <span class="input-group-text" id="quickSearchLabel"><i class="cil-filter"></i></span>
+                        <input
+                          type="text"
+                          id="quickSearch"
+                          class="form-control"
+                          placeholder="Refine current results…"
+                          aria-describedby="quickSearchLabel"
+                        />
+                      </div>
+                      <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" id="clearEsQuery">Clear query</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body pt-0">
+                  <div class="row-group-panel mb-3 p-3 rounded border bg-light" id="rowGroupPanel" aria-label="Row grouping">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <span class="small fw-semibold text-secondary text-nowrap">Row groups</span>
+                      <span class="small text-muted d-none d-md-inline">— drag <strong>⋮⋮</strong> from a column header into the bar (AG Grid style).</span>
+                      <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="clearRowGroups" title="Clear all groups">Clear groups</button>
+                    </div>
+                    <div
+                      id="rowGroupDropZone"
+                      class="row-group-drop-zone rounded px-2 py-2 border border-2 border-dashed"
+                    >
+                      <div id="rowGroupChips" class="d-flex flex-wrap align-items-center gap-1 min-h-chips"></div>
+                      <p class="row-group-hint small text-muted mb-0 mt-1" id="rowGroupHint">Drop columns here to build a hierarchy. Order left → right = Level 1 → Level 2…</p>
+                    </div>
+                  </div>
+                  <div class="grid-toolbar">
+                    <button type="button" class="btn btn-primary" id="toggleColumnsPanel">Columns</button>
+                    <button type="button" class="btn btn-outline-secondary" id="autoSizeColumns">Auto-size</button>
+                    <button type="button" class="btn btn-outline-secondary" id="resetGridState">Reset view</button>
+                    <button type="button" class="btn btn-outline-secondary" id="clearGridFilters">Clear filters</button>
+                    <button type="button" class="btn btn-outline-success" id="exportCsv">Export CSV</button>
+                    <button type="button" class="btn btn-outline-success" id="exportExcel">Export Excel</button>
+                    <select id="pageSizeSelect" class="form-select form-select-sm" style="max-width: 130px;">
+                      <option value="10" selected>10 / page</option>
+                      <option value="20">20 / page</option>
+                      <option value="50">50 / page</option>
+                      <option value="100">100 / page</option>
+                    </select>
+                  </div>
+                  <div id="myGrid" class="ag-theme-quartz"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="kibana-dashboard" class="spa-view kibana-mock-view">
+            <div class="mock-view-hero mb-4">
+              <h2 class="view-title mock-view-hero__title mb-1">Kibana-style analytics</h2>
+              <p class="text-muted small mb-0">Offline mock — layout inspired by Elastic Kibana dashboards (Lens / Discover).</p>
+            </div>
+            <div class="kibana-mock">
+              <header class="kibana-mock__chrome">
+                <div class="kibana-mock__brand">
+                  <span class="kibana-mock__logo">●</span>
+                  <span>bank-<strong>txns</strong></span>
+                  <span class="kibana-mock__pill">Spaces / production</span>
+                </div>
+                <div class="kibana-mock__time">
+                  <button type="button" class="kibana-mock__time-btn">Last 24 hours</button>
+                  <span class="kibana-mock__refresh">↻ Auto-refresh on</span>
+                </div>
+              </header>
+              <div class="kibana-mock__query">
+                <span class="kibana-mock__dsl">index: bank-txns-* AND settlementStatus: SETTLED</span>
+                <button type="button" class="kibana-mock__btn-secondary">Add filter</button>
+              </div>
+              <div class="kibana-mock__grid">
+                <div class="kibana-mock__panel kibana-mock__panel--metric">
+                  <div class="kibana-mock__panel-h">Document count</div>
+                  <div class="kibana-mock__metric">2.84B</div>
+                  <div class="kibana-mock__delta">+2.1% vs prev.</div>
+                </div>
+                <div class="kibana-mock__panel kibana-mock__panel--chart">
+                  <div class="kibana-mock__panel-h">Amount by corridor (top 5)</div>
+                  <div class="kibana-mock__bars" aria-hidden="true">
+                    <span style="height:72%"></span><span style="height:45%"></span><span style="height:90%"></span><span style="height:38%"></span><span style="height:55%"></span>
+                  </div>
+                </div>
+                <div class="kibana-mock__panel kibana-mock__panel--donut">
+                  <div class="kibana-mock__panel-h">By network</div>
+                  <div class="kibana-mock__donut"><span></span></div>
+                  <ul class="kibana-mock__legend small">
+                    <li><i style="background:#5b8def"></i> SWIFT</li>
+                    <li><i style="background:#10b981"></i> SEPA</li>
+                    <li><i style="background:#f59e0b"></i> Other</li>
+                  </ul>
+                </div>
+                <div class="kibana-mock__panel kibana-mock__panel--spark">
+                  <div class="kibana-mock__panel-h">Ingest rate (events/sec)</div>
+                  <div class="kibana-mock__spark" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="graph-network" class="spa-view graph-mock-view">
+            <div class="mock-view-hero mb-4">
+              <h2 class="view-title mock-view-hero__title mb-1">Relationship graph</h2>
+              <p class="text-muted small mb-0">Mock network view — parties, banks, and settlement hubs (interactive-style layout).</p>
+            </div>
+            <div class="graph-mock card border-0 shadow-sm">
+              <div class="card-body p-0">
+                <div class="graph-mock__toolbar">
+                  <span class="graph-mock__legend-node graph-mock__legend-node--party">Party</span>
+                  <span class="graph-mock__legend-node graph-mock__legend-node--bank">Bank</span>
+                  <span class="graph-mock__legend-node graph-mock__legend-node--hub">Hub</span>
+                  <span class="graph-mock__stats ms-auto small text-muted">Nodes 12 · Edges 18 · Layout force-mock</span>
+                </div>
+                <svg class="graph-mock__svg" viewBox="0 0 920 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mock graph network">
+                  <defs>
+                    <linearGradient id="graphBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f8fafc"/>
+                      <stop offset="100%" stop-color="#e8eef5"/>
+                    </linearGradient>
+                    <linearGradient id="gEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color:#94a3b8;stop-opacity:.35"/>
+                      <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:.55"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#graphBg)"/>
+                  <g stroke="url(#gEdge)" stroke-width="1.5" fill="none">
+                    <path d="M260 240 L420 160 L580 200 L720 280"/>
+                    <path d="M260 240 L380 320 L560 360"/>
+                    <path d="M420 160 L520 100 L680 140"/>
+                    <path d="M380 320 L520 380 L700 340"/>
+                    <path d="M580 200 L700 340"/>
+                  </g>
+                  <g class="graph-mock__nodes">
+                    <circle cx="260" cy="240" r="28" class="graph-node graph-node--party"/><text x="260" y="246" text-anchor="middle" class="graph-mock__lbl">P.A.</text>
+                    <circle cx="420" cy="160" r="26" class="graph-node graph-node--bank"/><text x="420" y="166" text-anchor="middle" class="graph-mock__lbl">HSBC</text>
+                    <circle cx="580" cy="200" r="24" class="graph-node graph-node--hub"/><text x="580" y="206" text-anchor="middle" class="graph-mock__lbl">NYC</text>
+                    <circle cx="720" cy="280" r="26" class="graph-node graph-node--bank"/><text x="720" y="286" text-anchor="middle" class="graph-mock__lbl">JPM</text>
+                    <circle cx="380" cy="320" r="24" class="graph-node graph-node--party"/><text x="380" y="326" text-anchor="middle" class="graph-mock__lbl">P.B.</text>
+                    <circle cx="560" cy="360" r="22" class="graph-node graph-node--hub"/><text x="560" y="366" text-anchor="middle" class="graph-mock__lbl">SIN</text>
+                    <circle cx="520" cy="100" r="20" class="graph-node graph-node--hub"/><text x="520" y="105" text-anchor="middle" class="graph-mock__lbl">LON</text>
+                    <circle cx="680" cy="140" r="22" class="graph-node graph-node--bank"/><text x="680" y="146" text-anchor="middle" class="graph-mock__lbl">DB</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section id="geo-map" class="spa-view geo-mock-view">
+            <div class="mock-view-hero mb-3">
+              <h2 class="view-title mock-view-hero__title mb-0">Geo map</h2>
+              <p class="text-muted small mb-0 mt-1 geo-hero-line">Mapbox or SVG · mock heat &amp; zones.</p>
+            </div>
+            <div class="geo-mock card border-0 shadow-sm overflow-hidden">
+              <ul class="nav nav-tabs geo-mock__tabs px-3 pt-3 border-0 mb-0" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="geo-tab-map" type="button" role="tab" aria-selected="true">Map</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="geo-tab-heatmap" type="button" role="tab" aria-selected="false">Heat</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="geo-tab-zones" type="button" role="tab" aria-selected="false">Zones</button>
+                </li>
+              </ul>
+              <div class="geo-mock__tab-body">
+                <div class="geo-tab-pane geo-tab-pane--visible p-0" id="geo-pane-map" role="tabpanel" aria-labelledby="geo-tab-map">
+                  <div class="row g-0 geo-map-layout">
+                    <div class="col-lg-8">
+                      <div class="geo-mock__mapwrap geo-mock__mapwrap--world">
+                        <div class="geo-map-stack">
+                          <div id="geoMapboxContainer" class="geo-mapbox-container d-none" aria-hidden="true"></div>
+                          <div id="geoMapFallback" class="geo-map-fallback">
+                        <svg
+                          class="geo-mock__map geo-world-svg"
+                          viewBox="0 0 1000 420"
+                          preserveAspectRatio="xMidYMid meet"
+                          xmlns="http://www.w3.org/2000/svg"
+                          role="img"
+                          aria-label="World map with payment corridors"
+                        >
+                          <defs>
+                            <linearGradient id="geoFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+                              <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.65"/>
+                              <stop offset="100%" stop-color="#34d399" stop-opacity="0.2"/>
+                            </linearGradient>
+                            <filter id="geoGlow" x="-35%" y="-35%" width="170%" height="170%">
+                              <feGaussianBlur stdDeviation="1.25" result="b"/>
+                              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                            <filter id="geoLandShadow" x="-5%" y="-5%" width="110%" height="110%">
+                              <feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#020617" flood-opacity="0.55"/>
+                            </filter>
+                          </defs>
+                          <rect class="geo-world-ocean" width="1000" height="420" fill="transparent"/>
+                          <g class="geo-world-grid" opacity="0.14" stroke="rgba(148, 197, 255, 0.45)" stroke-width="0.5" fill="none" stroke-dasharray="4 6">
+                            <path d="M0 70 H1000 M0 140 H1000 M0 210 H1000 M0 280 H1000 M0 350 H1000"/>
+                            <path d="M125 0 V420 M250 0 V420 M375 0 V420 M500 0 V420 M625 0 V420 M750 0 V420 M875 0 V420"/>
+                          </g>
+                          <path class="geo-world-equator" d="M0 210 H1000" fill="none" stroke="rgba(251, 191, 36, 0.22)" stroke-width="1" stroke-dasharray="10 8"/>
+                          <g class="geo-world-land" stroke-linejoin="round" filter="url(#geoLandShadow)">
+                            <path d="M42 148 L48 88 L95 52 L178 45 L258 60 L288 88 L302 128 298 168 276 192 232 186 198 162 155 172 118 192 82 182 52 166 Z"/>
+                            <path d="M252 198 L282 208 L296 252 288 312 264 366 236 372 220 332 214 272 228 216 Z"/>
+                            <path d="M322 40 L392 36 L412 82 382 110 342 98 Z"/>
+                            <path d="M448 78 L518 68 542 90 536 118 502 126 472 122 Z"/>
+                            <path d="M442 88 L468 85 474 100 462 108 446 104 Z"/>
+                            <path d="M464 124 L518 118 546 142 556 218 538 318 504 362 474 356 458 288 452 200 458 142 Z"/>
+                            <path d="M532 72 L718 54 872 82 914 126 902 172 848 192 782 186 722 162 658 176 604 162 572 130 538 102 Z"/>
+                            <path d="M578 142 L676 134 716 170 692 222 638 232 586 198 Z"/>
+                            <path d="M698 172 L776 166 816 198 792 232 734 242 696 212 Z"/>
+                            <path d="M784 276 L898 268 912 312 882 352 828 358 794 334 Z"/>
+                            <path d="M868 112 L892 108 900 132 882 142 864 134 Z"/>
+                            <path d="M918 328 L944 322 952 342 932 350 Z"/>
+                            <path class="geo-land--polar" d="M180 392 L820 388 805 405 195 408 Z"/>
+                          </g>
+                          <g class="geo-world-flows" fill="none" stroke="url(#geoFlow)" stroke-width="1.6" stroke-linecap="round" opacity="0.92">
+                            <path d="M294 115 Q410 28 500 90" data-flow="nyc-lon"/>
+                            <path d="M919 125 Q830 180 788 207" data-flow="tyo-sin"/>
+                            <path d="M788 207 Q852 248 919 289" data-flow="sin-syd"/>
+                            <path d="M652 152 Q580 118 524 99" data-flow="dxb-fra"/>
+                            <path d="M370 265 Q320 195 294 115" data-flow="gru-nyc"/>
+                            <path d="M500 90 Q620 105 652 152" data-flow="lon-dxb"/>
+                          </g>
+                          <g class="geo-world-hubs">
+                            <g transform="translate(294,115)"><g class="geo-hub" data-hub="nyc" filter="url(#geoGlow)">
+                              <circle r="11" fill="none" stroke="rgba(244,114,182,0.45)" stroke-width="1.5"/><circle r="5.5" fill="#f472b6" stroke="#0f172a" stroke-width="1"/><text x="14" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">NYC</text>
+                            </g></g>
+                            <g transform="translate(500,90)"><g class="geo-hub" data-hub="lon" filter="url(#geoGlow)">
+                              <circle r="10" fill="none" stroke="rgba(167,139,250,0.5)" stroke-width="1.5"/><circle r="5" fill="#a78bfa" stroke="#0f172a" stroke-width="1"/><text x="13" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">LON</text>
+                            </g></g>
+                            <g transform="translate(652,152)"><g class="geo-hub" data-hub="dxb" filter="url(#geoGlow)">
+                              <circle r="10" fill="none" stroke="rgba(245,158,11,0.45)" stroke-width="1.5"/><circle r="4.8" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/><text x="12" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">DXB</text>
+                            </g></g>
+                            <g transform="translate(524,99)"><g class="geo-hub" data-hub="fra" filter="url(#geoGlow)">
+                              <circle r="9" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1.5"/><circle r="4.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1"/><text x="12" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">FRA</text>
+                            </g></g>
+                            <g transform="translate(788,207)"><g class="geo-hub" data-hub="sin" filter="url(#geoGlow)">
+                              <circle r="10" fill="none" stroke="rgba(52,211,153,0.5)" stroke-width="1.5"/><circle r="5" fill="#34d399" stroke="#0f172a" stroke-width="1"/><text x="13" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">SIN</text>
+                            </g></g>
+                            <g transform="translate(919,289)"><g class="geo-hub" data-hub="syd" filter="url(#geoGlow)">
+                              <circle r="11" fill="none" stroke="rgba(251,191,36,0.5)" stroke-width="1.5"/><circle r="5.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1"/><text x="14" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">SYD</text>
+                            </g></g>
+                            <g transform="translate(919,125)"><g class="geo-hub" data-hub="tyo" filter="url(#geoGlow)">
+                              <circle r="10" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="1.5"/><circle r="4.8" fill="#22d3ee" stroke="#0f172a" stroke-width="1"/><text x="13" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">TYO</text>
+                            </g></g>
+                            <g transform="translate(370,265)"><g class="geo-hub" data-hub="gru" filter="url(#geoGlow)">
+                              <circle r="10" fill="none" stroke="rgba(251,146,60,0.5)" stroke-width="1.5"/><circle r="5" fill="#fb923c" stroke="#0f172a" stroke-width="1"/><text x="13" y="4" fill="#f8fafc" font-size="11" font-family="system-ui,sans-serif" font-weight="600" style="text-shadow:0 1px 2px rgba(0,0,0,.8)">GRU</text>
+                            </g></g>
+                          </g>
+                        </svg>
+                          </div>
+                        </div>
+                        <p id="geoMapStatus" class="geo-map-status" role="status" hidden></p>
+                        <div class="geo-mock__chips">
+                          <span class="geo-chip">Global · 8 hubs · 12.4M txns / 24h</span>
+                          <span class="geo-chip geo-chip--accent">Mapbox or SVG fallback</span>
+                        </div>
+                      </div>
+                    </div>
+                    <aside class="col-lg-4 geo-world-sidebar">
+                      <div class="geo-world-sidebar__inner">
+                        <p class="geo-world-sidebar__eyebrow text-uppercase small mb-1">Corridors</p>
+                        <h3 class="geo-world-sidebar__title h6 mb-1">Sources → destinations</h3>
+                        <p class="geo-world-sidebar__meta small text-muted mb-3">Mock settlement paths · hover a row to highlight endpoints on the map.</p>
+                        <div class="list-group list-group-flush geo-corridor-list" role="list">
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="nyc,lon" data-geo-flow="nyc-lon">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>New York</strong><span class="geo-corridor-item__arrow">→</span><strong>London</strong></div>
+                            <div class="geo-corridor-item__meta"><span>USD 2.1B vol.</span><span class="geo-pill">18% share</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">SWIFT · median 42ms</div>
+                          </button>
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="sin,syd" data-geo-flow="sin-syd">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>Singapore</strong><span class="geo-corridor-item__arrow">→</span><strong>Sydney</strong></div>
+                            <div class="geo-corridor-item__meta"><span>AUD 980M eq.</span><span class="geo-pill">11% share</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">RTGS bridge · APAC</div>
+                          </button>
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="tyo,sin" data-geo-flow="tyo-sin">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>Tokyo</strong><span class="geo-corridor-item__arrow">→</span><strong>Singapore</strong></div>
+                            <div class="geo-corridor-item__meta"><span>JPY / SGD</span><span class="geo-pill">High velocity</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">FX overlay · 24/7</div>
+                          </button>
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="dxb,fra" data-geo-flow="dxb-fra">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>Dubai</strong><span class="geo-corridor-item__arrow">→</span><strong>Frankfurt</strong></div>
+                            <div class="geo-corridor-item__meta"><span>EUR corridor</span><span class="geo-pill">EMEA hub</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">Compliance tier · standard</div>
+                          </button>
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="lon,dxb" data-geo-flow="lon-dxb">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>London</strong><span class="geo-corridor-item__arrow">→</span><strong>Dubai</strong></div>
+                            <div class="geo-corridor-item__meta"><span>GBP → AED</span><span class="geo-pill">8.4% share</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">Wealth &amp; corp.</div>
+                          </button>
+                          <button type="button" class="list-group-item list-group-item-action geo-corridor-item" data-geo-hubs="gru,nyc" data-geo-flow="gru-nyc">
+                            <div class="geo-corridor-item__route"><span class="geo-dot geo-dot--source"></span><strong>São Paulo</strong><span class="geo-corridor-item__arrow">→</span><strong>New York</strong></div>
+                            <div class="geo-corridor-item__meta"><span>BRL → USD</span><span class="geo-pill">LATAM</span></div>
+                            <div class="geo-corridor-item__hint small text-muted">Cross-border payroll</div>
+                          </button>
+                        </div>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+                <div class="geo-tab-pane p-0 geo-pane-heat" id="geo-pane-heatmap" role="tabpanel">
+                  <div class="geo-heat-toolbar px-3 py-2 border-bottom bg-light">
+                    <div class="row g-2 align-items-end">
+                      <div class="col-sm-4 col-lg-3">
+                        <label class="form-label small text-muted mb-1">Layer</label>
+                        <select class="form-select form-select-sm geo-heat-faux" aria-label="Heat layer" disabled>
+                          <option selected>Origination volume (24h)</option>
+                          <option>Failed auth density</option>
+                          <option>AML risk score</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-5 col-lg-5">
+                        <label class="form-label small text-muted mb-1">Blend <span class="text-body-secondary fw-normal">(mock)</span></label>
+                        <input type="range" class="form-range geo-heat-faux" value="72" min="0" max="100" disabled aria-label="Heat blend"/>
+                      </div>
+                      <div class="col-sm-3 col-lg-4 text-sm-end">
+                        <span class="geo-heat-kpi d-inline-flex align-items-center gap-2 small">
+                          <span class="geo-heat-kpi-dot"></span>
+                          <span class="text-muted">Peak</span>
+                          <strong class="text-dark">N. Am. East</strong>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3 geo-heat-body">
+                    <div class="geo-heat-stage rounded-3 overflow-hidden border shadow-sm">
+                      <svg class="geo-heat-svg geo-world-svg" viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" aria-label="Heat intensity by region">
+                        <defs>
+                          <radialGradient id="heatBlobNA" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#f97316" stop-opacity="0.95"/>
+                            <stop offset="45%" stop-color="#ef4444" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                          </radialGradient>
+                          <radialGradient id="heatBlobEU" cx="45%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+                            <stop offset="55%" stop-color="#ea580c" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+                          </radialGradient>
+                          <radialGradient id="heatBlobMEA" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.85"/>
+                            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                          </radialGradient>
+                          <radialGradient id="heatBlobAPAC" cx="42%" cy="38%" r="70%">
+                            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.75"/>
+                            <stop offset="40%" stop-color="#2563eb" stop-opacity="0.4"/>
+                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                          </radialGradient>
+                          <radialGradient id="heatBlobLATAM" cx="48%" cy="42%" r="58%">
+                            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+                          </radialGradient>
+                          <filter id="heatBlur" x="-35%" y="-35%" width="170%" height="170%">
+                            <feGaussianBlur stdDeviation="16"/>
+                          </filter>
+                          <linearGradient id="heatOcean" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#050a12"/>
+                            <stop offset="50%" stop-color="#0c1524"/>
+                            <stop offset="100%" stop-color="#020617"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="1000" height="420" fill="url(#heatOcean)"/>
+                        <g class="geo-world-grid" opacity="0.08" stroke="rgba(148, 197, 255, 0.35)" stroke-width="0.45" fill="none" stroke-dasharray="3 5">
+                          <path d="M0 70 H1000 M0 140 H1000 M0 210 H1000 M0 280 H1000 M0 350 H1000"/>
+                          <path d="M125 0 V420 M250 0 V420 M375 0 V420 M500 0 V420 M625 0 V420 M750 0 V420 M875 0 V420"/>
+                        </g>
+                        <path d="M0 210 H1000" fill="none" stroke="rgba(251, 191, 36, 0.12)" stroke-width="1" stroke-dasharray="8 8"/>
+                        <g class="geo-heat-land">
+                          <path d="M42 148 L48 88 L95 52 L178 45 L258 60 L288 88 L302 128 298 168 276 192 232 186 198 162 155 172 118 192 82 182 52 166 Z"/>
+                          <path d="M252 198 L282 208 L296 252 288 312 264 366 236 372 220 332 214 272 228 216 Z"/>
+                          <path d="M322 40 L392 36 L412 82 382 110 342 98 Z"/>
+                          <path d="M448 78 L518 68 542 90 536 118 502 126 472 122 Z"/>
+                          <path d="M442 88 L468 85 474 100 462 108 446 104 Z"/>
+                          <path d="M464 124 L518 118 546 142 556 218 538 318 504 362 474 356 458 288 452 200 458 142 Z"/>
+                          <path d="M532 72 L718 54 872 82 914 126 902 172 848 192 782 186 722 162 658 176 604 162 572 130 538 102 Z"/>
+                          <path d="M578 142 L676 134 716 170 692 222 638 232 586 198 Z"/>
+                          <path d="M698 172 L776 166 816 198 792 232 734 242 696 212 Z"/>
+                          <path d="M784 276 L898 268 912 312 882 352 828 358 794 334 Z"/>
+                          <path d="M868 112 L892 108 900 132 882 142 864 134 Z"/>
+                          <path d="M918 328 L944 322 952 342 932 350 Z"/>
+                          <path d="M180 392 L820 388 805 405 195 408 Z" opacity="0.35"/>
+                        </g>
+                        <g class="geo-heat-blobs" filter="url(#heatBlur)" style="mix-blend-mode: screen">
+                          <ellipse cx="295" cy="130" rx="130" ry="88" fill="url(#heatBlobNA)" opacity="0.95"/>
+                          <ellipse cx="505" cy="108" rx="95" ry="72" fill="url(#heatBlobEU)" opacity="0.9"/>
+                          <ellipse cx="592" cy="148" rx="78" ry="62" fill="url(#heatBlobMEA)" opacity="0.85"/>
+                          <ellipse cx="768" cy="188" rx="145" ry="102" fill="url(#heatBlobAPAC)" opacity="0.88"/>
+                          <ellipse cx="332" cy="258" rx="88" ry="70" fill="url(#heatBlobLATAM)" opacity="0.82"/>
+                        </g>
+                        <g class="geo-heat-land geo-heat-land--stroke" fill="none" stroke="rgba(248,250,252,0.14)" stroke-width="0.75" pointer-events="none">
+                          <path d="M42 148 L48 88 L95 52 L178 45 L258 60 L288 88 L302 128 298 168 276 192 232 186 198 162 155 172 118 192 82 182 52 166 Z"/>
+                          <path d="M252 198 L282 208 L296 252 288 312 264 366 236 372 220 332 214 272 228 216 Z"/>
+                          <path d="M322 40 L392 36 L412 82 382 110 342 98 Z"/>
+                          <path d="M448 78 L518 68 542 90 536 118 502 126 472 122 Z"/>
+                          <path d="M442 88 L468 85 474 100 462 108 446 104 Z"/>
+                          <path d="M464 124 L518 118 546 142 556 218 538 318 504 362 474 356 458 288 452 200 458 142 Z"/>
+                          <path d="M532 72 L718 54 872 82 914 126 902 172 848 192 782 186 722 162 658 176 604 162 572 130 538 102 Z"/>
+                          <path d="M578 142 L676 134 716 170 692 222 638 232 586 198 Z"/>
+                          <path d="M698 172 L776 166 816 198 792 232 734 242 696 212 Z"/>
+                          <path d="M784 276 L898 268 912 312 882 352 828 358 794 334 Z"/>
+                          <path d="M868 112 L892 108 900 132 882 142 864 134 Z"/>
+                          <path d="M918 328 L944 322 952 342 932 350 Z"/>
+                        </g>
+                      </svg>
+                      <div class="geo-heat-legend-wrap">
+                        <span class="geo-heat-legend-label">quieter</span>
+                        <div class="geo-heat-legend-bar" role="presentation"></div>
+                        <span class="geo-heat-legend-label">hotter</span>
+                      </div>
+                    </div>
+                    <div class="row g-3 mt-1 align-items-stretch">
+                      <div class="col-md-7">
+                        <div class="card border shadow-sm h-100">
+                          <div class="card-header py-2 bg-white border-0 small fw-semibold text-secondary">Top origination markets</div>
+                          <div class="card-body p-0">
+                            <table class="table table-sm mb-0 geo-heat-table">
+                              <thead><tr><th>Region</th><th class="text-end">Share</th><th class="geo-heat-col-bar">Intensity</th></tr></thead>
+                              <tbody>
+                                <tr><td>United States</td><td class="text-end text-muted">28.4%</td><td><span class="geo-intensity-bar" style="--p: 100"></span></td></tr>
+                                <tr><td>United Kingdom</td><td class="text-end text-muted">11.2%</td><td><span class="geo-intensity-bar" style="--p: 72"></span></td></tr>
+                                <tr><td>Singapore</td><td class="text-end text-muted">9.8%</td><td><span class="geo-intensity-bar" style="--p: 64"></span></td></tr>
+                                <tr><td>India</td><td class="text-end text-muted">8.1%</td><td><span class="geo-intensity-bar" style="--p: 58"></span></td></tr>
+                                <tr><td>Germany</td><td class="text-end text-muted">6.5%</td><td><span class="geo-intensity-bar" style="--p: 48"></span></td></tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-5">
+                        <div class="card border shadow-sm h-100 geo-heat-hint-card">
+                          <div class="card-body small">
+                            <p class="fw-semibold text-dark mb-1 small">Key</p>
+                            <ul class="ps-3 mb-0 text-muted geo-heat-bullets small">
+                              <li>Warm = higher traffic.</li>
+                              <li>Blurs are regional mock data.</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="geo-tab-pane p-4" id="geo-pane-zones" role="tabpanel">
+                  <p class="small text-muted mb-2">Compliance — illustrative</p>
+                  <ul class="list-unstyled small mb-0 geo-zones-list">
+                    <li><span class="badge rounded-pill border border-success text-success bg-white">APAC</span> Standard screening</li>
+                    <li><span class="badge rounded-pill border border-warning text-dark bg-white">AMEA corridor</span> Enhanced due diligence</li>
+                    <li><span class="badge rounded-pill border border-danger text-danger bg-white">List match</span> Block &amp; alert</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="settings" class="spa-view">
+            <h2 class="view-title">Settings</h2>
+            <div class="card">
+              <div class="card-header">Application Settings</div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="siteName">Site Name</label>
+                    <input type="text" id="siteName" class="form-control" value="Insight Console" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="timezone">Timezone</label>
+                    <select id="timezone" class="form-select">
+                      <option selected>Australia/Sydney</option>
+                      <option>UTC</option>
+                      <option>Europe/London</option>
+                      <option>America/New_York</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" type="checkbox" id="emailAlerts" checked />
+                      <label class="form-check-label" for="emailAlerts">Enable email alerts</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" type="checkbox" id="auditLogs" checked />
+                      <label class="form-check-label" for="auditLogs">Enable audit logging</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/popper.min.js"></script>
+  <script src="js/coreui.bundle.min.js"></script>
+  <script src="js/ag-grid-community.min.js"></script>
+  <script src="vendor/mapbox-gl/mapbox-gl.js"></script>
+  <script src="js/app/mapbox-config.js"></script>
+  <script src="js/app/geo-mapbox.js"></script>
+
+  <script src="js/app/data.js"></script>
+  <script src="js/app/dashboard-metrics.js"></script>
+  <script src="js/app/spa.js"></script>
+  <script src="js/app/elasticsearch-query.js"></script>
+  <script src="js/app/users-grid.js"></script>
+  <script src="js/app/main.js"></script>
+</body>
+</html>

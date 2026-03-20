@@ -1,0 +1,16 @@
+{
+  "name": "coreui-insight-dashboard",
+  "private": true,
+  "description": "Static dashboard with local HTTP server for Mapbox Geo tab",
+  "scripts": {
+    "start": "node server/map-server.js",
+    "serve": "node server/map-server.js",
+    "map-server": "node server/map-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

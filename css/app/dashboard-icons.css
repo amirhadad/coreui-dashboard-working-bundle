@@ -1,0 +1,91 @@
+/**
+ * Dashboard icons (Unicode) — bundle CoreUI icon font only maps a few glyphs.
+ */
+.dash-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-style: normal;
+  line-height: 1;
+}
+
+.dash-glyph--metric {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 12px;
+  font-size: 1.35rem;
+}
+
+.dash-glyph--row {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  font-size: 1.12rem;
+  margin-right: 0.75rem;
+}
+
+.dash-glyph--hero {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  font-size: 1.45rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.dash-glyph--sky {
+  background: rgba(14, 165, 233, 0.22);
+}
+.dash-glyph--coral {
+  background: rgba(249, 115, 22, 0.22);
+}
+.dash-glyph--mint {
+  background: rgba(16, 185, 129, 0.25);
+}
+.dash-glyph--amber {
+  background: rgba(245, 158, 11, 0.22);
+}
+.dash-glyph--violet {
+  background: rgba(139, 92, 246, 0.22);
+}
+
+/* KPI meanings: time of refresh · ingest batch · corpus size */
+.dash-glyph--ico-clock::before {
+  content: '\1F553';
+}
+.dash-glyph--ico-inbox::before {
+  content: '\1F4E5';
+}
+.dash-glyph--ico-chart::before {
+  content: '\1F4CA';
+}
+
+/* Hero: cross-border money flows */
+.dash-glyph--ico-hero::before {
+  content: '\1F4B8';
+}
+
+/* Summary rows */
+.analyst-summary__row--status .dash-glyph--ico-row::before {
+  content: '\2705';
+}
+.analyst-summary__row--next .dash-glyph--ico-row::before {
+  content: '\1F4C5';
+}
+.analyst-summary__row--duration .dash-glyph--ico-row::before {
+  content: '\23F1';
+}
+
+.card-header .dash-glyph--ico-section::before {
+  content: '\1F504';
+}
+
+.dash-glyph--ico-clipboard::before {
+  content: '\1F4CB';
+}
+
+.panel-tech__mark {
+  margin-right: 0.5rem;
+  opacity: 0.85;
+}
